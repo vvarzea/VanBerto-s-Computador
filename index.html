@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="pt-PT">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1" />
+  <title>VanBerto's — O Computador</title>
+
+  <link rel="stylesheet" href="internet_segura.css" />
+</head>
+<body>
+
+  <!-- MODAL INICIAL -->
+  <div id="startOverlay" class="overlay">
+    <div class="card">
+      <h1>VanBerto's — O Computador</h1>
+      <p class="sub"><strong>Professora:</strong> Vanda Várzea</p>
+      <p class="desc">
+        Ajuda o VanBerto a tornar a Internet mais segura!<br>
+        Apanha ícones de segurança, evita malware e abre a porta respondendo corretamente.
+      </p>
+
+      <div class="name-row">
+        <label for="playerName">O teu nome:</label>
+        <input type="text" id="playerName" maxlength="20" placeholder="Escreve o teu nome…" autocomplete="off" />
+      </div>
+      <div class="row">
+        <button id="btnStart" class="btn primary">▶ Começar</button>
+        <button id="btnHow" class="btn">Como jogar ❓</button>
+        <button id="btnMute" class="btn">🔊 Som: ON</button>
+      </div>
+
+      <p class="tiny">
+        PC: ← → para andar e ↑/Espaço para saltar.<br>
+        Tablet/telemóvel: mantém o dedo no lado esquerdo/direito para andar e faz um toque rápido para saltar.
+      </p>
+    </div>
+  </div>
+
+  <!-- MODAL COMO JOGAR -->
+  <div id="howOverlay" class="overlay hidden">
+    <div class="card">
+      <h2>Como jogar</h2>
+      <ul class="list">
+        <li>Apanha os ícones: 🛡️ 🔒 👁️ 💡 ❤️</li>
+        <li>🛡️ dá “super modo” (ficar maior e protegido por alguns segundos)</li>
+        <li>❤️ dá +1 vida (até ao máximo)</li>
+        <li>Evita o malware 🦠 (se tocar, perdes uma vida)</li>
+        <li>Chega à porta 🚪 e responde à pergunta para passar</li>
+      </ul>
+      <button id="btnCloseHow" class="btn primary">OK</button>
+    </div>
+  </div>
+
+  <!-- MODAL PERGUNTA -->
+  <div id="quizOverlay" class="overlay hidden">
+    <div class="card">
+      <h2>Pergunta ❓</h2>
+      <p id="quizQuestion" class="q"></p>
+      <div id="quizAnswers" class="answers"></div>
+      <p id="quizFeedback" class="feedback"></p>
+      <p id="quizExplanation" class="explanation hidden"></p>
+      <button id="btnCloseQuiz" class="btn hidden">Continuar</button>
+    </div>
+  </div>
+
+
+<!-- CONTROLOS DO PROFESSOR -->
+<div id="teacherControls" style="position:fixed; top:12px; right:12px; z-index:1000; display:flex; gap:10px;">
+  <button id="btnPause" class="btn">⏸ Pausa</button>
+  <button id="btnRestartLevel" class="btn">🔄 Nível</button>
+  <button id="btnRestartGame" class="btn">🔁 Recomeçar</button>
+  <button id="btnPresent" class="btn">📽️ Apresentação</button>
+</div>
+
+<!-- MODAL HISTÓRIA (entre níveis) -->
+<div id="historyOverlay" class="overlay hidden">
+  <div class="card history-card">
+    <div class="history-header">
+      <span class="history-icon">📖</span>
+      <div>
+        <h2 style="margin:0 0 2px;">História do Computador</h2>
+        <p class="history-subtitle">Sabias que…?</p>
+      </div>
+    </div>
+    <p id="historyText" class="history-text"></p>
+    <div class="row">
+      <button id="btnHistory" class="btn primary">Continuar ▶</button>
+    </div>
+  </div>
+</div>
+
+  
+<!-- LEGENDA (sempre visível) -->
+<div id="legend" aria-label="Legenda de ícones">
+  🛡️ <small>proteção</small> &nbsp; 🔒 <small>segurança</small> &nbsp; 👁️ <small>atenção</small> &nbsp; 💡 <small>boas ideias</small> &nbsp; ❤️ <small>vida</small> &nbsp; 🔴 <small>perigo</small>
+</div>
+
+<div id="game"></div>
+
+  <!-- GAME OVER -->
+  <div id="gameOverOverlay" class="overlay hidden">
+    <div class="card gameover-card">
+      <div class="gameover-icon">💀</div>
+      <h2>Game Over</h2>
+      <p class="sub">Ficaste sem vidas! Não desistas — tenta outra vez!</p>
+      <div class="row">
+        <button id="btnRetry" class="btn primary">🔄 Tentar de novo</button>
+        <button id="btnExit" class="btn">🏠 Menu</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- VITÓRIA FINAL -->
+  <div id="winOverlay" class="overlay hidden">
+    <div class="card win-card">
+      <div class="win-icon">🏆</div>
+      <h2>Missão Concluída!</h2>
+      <p class="win-name">Parabéns, <span id="winPlayerName">Herói Digital</span>!</p>
+      <div class="win-stats">
+        <div class="win-stat">⭐ <strong id="winScore">0</strong> pontos</div>
+        <div class="win-stat">✅ Respostas certas: <strong id="winPct">-</strong></div>
+        <div class="win-stat win-medal" id="winMedal">🥇 Ouro!</div>
+      </div>
+      <div class="row">
+        <button id="btnWinRestart" class="btn primary">🔄 Jogar de novo</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- CONFETIS -->
+  <div id="confetti" class="confetti hidden" aria-hidden="true"></div>
+
+
+  <script src="https://cdn.jsdelivr.net/npm/phaser@3/dist/phaser.js"></script>
+  <script src="internet_segura.js"></script>
+</body>
+</html>
